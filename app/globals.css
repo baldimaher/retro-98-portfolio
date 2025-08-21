@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Windows 98 Color Palette */
+  --background: #c0c0c0; /* Classic Windows gray */
+  --foreground: #000000; /* Black text */
+  --card: #c0c0c0; /* Window background */
+  --card-foreground: #000000; /* Window text */
+  --popover: #c0c0c0; /* Popup background */
+  --popover-foreground: #000000; /* Popup text */
+  --primary: #000080; /* Windows blue */
+  --primary-foreground: #ffffff; /* White text on blue */
+  --secondary: #c0c0c0; /* Light gray */
+  --secondary-foreground: #000000; /* Black text */
+  --muted: #808080; /* Medium gray */
+  --muted-foreground: #000000; /* Black text */
+  --accent: #008080; /* Teal accent */
+  --accent-foreground: #ffffff; /* White text on teal */
+  --destructive: #ff0000; /* Red for close buttons */
+  --destructive-foreground: #ffffff; /* White text on red */
+  --border: #808080; /* Dark gray borders */
+  --input: #ffffff; /* White input fields */
+  --ring: #000080; /* Blue focus ring */
+  --chart-1: #008080;
+  --chart-2: #800080;
+  --chart-3: #008000;
+  --chart-4: #800000;
+  --chart-5: #000080;
+  --radius: 0px; /* No rounded corners for authentic look */
+  --sidebar: #c0c0c0;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000080;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #008080;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #808080;
+  --sidebar-ring: #000080;
+
+  /* Custom Windows 98 tokens */
+  --win98-desktop: #008080;
+  --win98-taskbar: #c0c0c0;
+  --win98-window-title: #000080;
+  --win98-button-face: #c0c0c0;
+  --win98-button-shadow: #808080;
+  --win98-button-highlight: #ffffff;
+  --win98-button-dark-shadow: #404040;
+}
+
+.dark {
+  --background: #c0c0c0;
+  --foreground: #000000;
+  --card: #c0c0c0;
+  --card-foreground: #000000;
+  --popover: #c0c0c0;
+  --popover-foreground: #000000;
+  --primary: #000080;
+  --primary-foreground: #ffffff;
+  --secondary: #c0c0c0;
+  --secondary-foreground: #000000;
+  --muted: #808080;
+  --muted-foreground: #000000;
+  --accent: #008080;
+  --accent-foreground: #ffffff;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #808080;
+  --input: #ffffff;
+  --ring: #000080;
+  --chart-1: #008080;
+  --chart-2: #800080;
+  --chart-3: #008000;
+  --chart-4: #800000;
+  --chart-5: #000080;
+  --sidebar: #c0c0c0;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000080;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #008080;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #808080;
+  --sidebar-ring: #000080;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-family: "MS Sans Serif", "Courier New", monospace;
+    font-size: 11px;
+    overflow: hidden;
+  }
+}
+
+/* Windows 98 specific styles */
+.win98-button ,
+.win98-button.not-active:active {
+  background: var(--win98-button-face);
+  border: 2px outset var(--win98-button-face);
+  border-top-color: var(--win98-button-highlight);
+  border-left-color: var(--win98-button-highlight);
+  border-right-color: var(--win98-button-shadow);
+  border-bottom-color: var(--win98-button-shadow);
+}
+
+.win98-button:hover {
+  background: #d4d0c8;
+}
+
+.win98-button:active {
+  border: 2px inset var(--win98-button-face);
+  border-top-color: var(--win98-button-shadow);
+  border-left-color: var(--win98-button-shadow);
+  border-right-color: var(--win98-button-highlight);
+  border-bottom-color: var(--win98-button-highlight);
+}
+
+.win98-button-active {
+  border: 2px inset var(--win98-button-face);
+  border-top-color: var(--win98-button-shadow);
+  border-left-color: var(--win98-button-shadow);
+  border-right-color: var(--win98-button-highlight);
+  border-bottom-color: var(--win98-button-highlight);
+}
+.win98-window {
+  background: var(--win98-button-face);
+  border: 2px outset var(--win98-button-face);
+  border-top-color: var(--win98-button-highlight);
+  border-left-color: var(--win98-button-highlight);
+  border-right-color: var(--win98-button-shadow);
+  border-bottom-color: var(--win98-button-shadow);
+}
+
+.win98-inset {
+  border: 2px inset var(--win98-button-face);
+  border-top-color: var(--win98-button-shadow);
+  border-left-color: var(--win98-button-shadow);
+  border-right-color: var(--win98-button-highlight);
+  border-bottom-color: var(--win98-button-highlight);
+}
+
+.win98-title-bar {
+  background: linear-gradient(90deg, var(--win98-window-title) 0%, #1084d0 100%);
+}
+
+.win98-title-bar.inactive {
+  background: linear-gradient(90deg, #808080 0%, #c0c0c0 100%);
+}
+
+@keyframes windowOpen {
+  from {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes windowClose {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+}
+
+.window-open {
+  animation: windowOpen 0.2s ease-out;
+}
+
+.window-close {
+  animation: windowClose 0.2s ease-in;
+}
